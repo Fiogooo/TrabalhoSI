@@ -1,0 +1,126 @@
+================================================================================
+EVIDÊNCIAS DE TESTES AUTOMATIZADOS E VALIDAÇÃO CLI — ETAPA 1
+Ferramenta Criptográfica de Integridade (SHA-256) e Assinatura Digital (Ed25519)
+Ambiente: Python 3.12.16 | Linux 6.18.57
+Dependências: cryptography==50.0.2 | pytest==9.2.0
+================================================================================
+
+1. EXECUÇÃO INTEGRAL DA SUÍTE AUTOMATIZADA (pytest -v)
+--------------------------------------------------------------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/antigravity/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity
+collecting ... collected 28 items
+
+tests/test_seguranca.py::test_t101_calcular_sha256 PASSED                [  3%]
+tests/test_seguranca.py::test_t102_modificar_arquivo_comparar_hash PASSED [  7%]
+tests/test_seguranca.py::test_t103_gerar_par_de_chaves PASSED            [ 10%]
+tests/test_seguranca.py::test_t104_assinar_e_verificar_original PASSED   [ 14%]
+tests/test_seguranca.py::test_t105_alterar_arquivo_apos_assinatura PASSED [ 17%]
+tests/test_seguranca.py::test_t106_verificar_com_outra_chave_publica PASSED [ 21%]
+tests/test_seguranca.py::test_preservacao_binaria_bytes_arbitrarios PASSED [ 25%]
+tests/test_seguranca.py::test_sha256_streaming_multiplos_chunks_e_arquivo_vazio PASSED [ 28%]
+tests/test_seguranca.py::test_interoperabilidade_bidirecional_cryptography PASSED [ 32%]
+tests/test_seguranca.py::test_erros_arquivo_inexistente_e_diretorio PASSED [ 35%]
+tests/test_seguranca.py::test_erro_assinatura_tamanho_invalido[0] PASSED [ 39%]
+tests/test_seguranca.py::test_erro_assinatura_tamanho_invalido[1] PASSED [ 42%]
+tests/test_seguranca.py::test_erro_assinatura_tamanho_invalido[32] PASSED [ 46%]
+tests/test_seguranca.py::test_erro_assinatura_tamanho_invalido[63] PASSED [ 50%]
+tests/test_seguranca.py::test_erro_assinatura_tamanho_invalido[65] PASSED [ 53%]
+tests/test_seguranca.py::test_erro_assinatura_tamanho_invalido[88] PASSED [ 57%]
+tests/test_seguranca.py::test_erro_assinatura_tamanho_invalido[128] PASSED [ 60%]
+tests/test_seguranca.py::test_erro_assinatura_64_bytes_corrompida PASSED [ 64%]
+tests/test_seguranca.py::test_erro_chaves_trocadas_malformadas_criptografadas_e_outros_algoritmos PASSED [ 67%]
+tests/test_seguranca.py::test_erro_hash_referencia_malformado[] PASSED   [ 71%]
+tests/test_seguranca.py::test_erro_hash_referencia_malformado[123456] PASSED [ 75%]
+tests/test_seguranca.py::test_erro_hash_referencia_malformado[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa] PASSED [ 78%]
+tests/test_seguranca.py::test_erro_hash_referencia_malformado[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa] PASSED [ 82%]
+tests/test_seguranca.py::test_erro_hash_referencia_malformado[gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg] PASSED [ 85%]
+tests/test_seguranca.py::test_erro_hash_referencia_malformado[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ] PASSED [ 89%]
+tests/test_seguranca.py::test_erro_argumentos_cli_ausentes_ou_invalidos PASSED [ 92%]
+tests/test_seguranca.py::test_erro_permissao_negada_leitura PASSED       [ 96%]
+tests/test_seguranca.py::test_interoperabilidade_vetor_oficial_rfc8032_e_pem_crlf PASSED [100%]
+
+============================== 28 passed in 8.13s ==============================
+Exit code pytest: 0
+
+================================================================================
+2. ROTEIRO DE VALIDAÇÃO MANUAL DA INTERFACE CLI (DIRETÓRIO TEMPORÁRIO ISOLADO)
+================================================================================
+
+[Passo 2.1 — T103 / R01] Geração de dois pares de chaves Ed25519 (keygen)
+$ python seguranca.py keygen <dir_temp>/equipe_a_priv.pem <dir_temp>/equipe_a_pub.pem
+OK: Par de chaves Ed25519 gerado com sucesso.
+  Chave privada (PKCS#8): <dir_temp>/equipe_a_priv.pem
+  Chave pública (SPKI):   <dir_temp>/equipe_a_pub.pem
+Exit code: 0
+
+$ python seguranca.py keygen <dir_temp>/equipe_b_priv.pem <dir_temp>/equipe_b_pub.pem
+OK: Par de chaves Ed25519 gerado com sucesso.
+  Chave privada (PKCS#8): <dir_temp>/equipe_b_priv.pem
+  Chave pública (SPKI):   <dir_temp>/equipe_b_pub.pem
+Exit code: 0
+
+Verificação de cabeçalhos PEM (sem expor material de chave privada):
+  Cabeçalho chave privada: -----BEGIN PRIVATE KEY-----
+  Rodapé chave privada:    -----END PRIVATE KEY-----
+  Chave pública gerada (SubjectPublicKeyInfo):
+-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAEn3ghdja2ZZWrkP77KzuVSgpz0q6N9xpFjEGv9TVQ7Y=
+-----END PUBLIC KEY-----
+
+[Passo 2.2 — T101 / R02] Cálculo de hash SHA-256 dos documentos de exemplo
+$ python seguranca.py hash exemplos/declaracao_ficticia.txt
+fc9d8f7a75476ea69dd74e475597569c5b02fbeadfa40b33ff63d8ee35f5110a
+Comprimento da saída: 64 caracteres | Exit code: 0
+
+$ python seguranca.py hash exemplos/certificado_ficticio.txt
+896261a1b3c66c09c676d77c2d73de5389228f23dd8b7fe3137c091646b469ee
+Comprimento da saída: 64 caracteres | Exit code: 0
+
+[Passo 2.3 — T102 / R03] Verificação de integridade com check (documento íntegro)
+$ python seguranca.py check <dir_temp>/declaracao.txt fc9d8f7a75476ea69dd74e475597569c5b02fbeadfa40b33ff63d8ee35f5110a
+OK: O hash SHA-256 corresponde à referência.
+Exit code: 0
+
+[Passo 2.4 — T104 / R04, R05] Assinatura digital PureEd25519 e verificação original
+$ python seguranca.py sign <dir_temp>/declaracao.txt <dir_temp>/equipe_a_priv.pem <dir_temp>/declaracao.sig
+OK: Documento assinado com sucesso (64 bytes gravados em '<dir_temp>/declaracao.sig').
+Exit code: 0
+Tamanho exato do arquivo binário declaracao.sig: 64 bytes
+
+$ python seguranca.py verify <dir_temp>/declaracao.txt <dir_temp>/equipe_a_pub.pem <dir_temp>/declaracao.sig
+VALIDA: A assinatura digital é válida.
+Exit code: 0
+
+[Passo 2.5 — T106 / R06] Verificação de assinatura com chave pública de outra equipe (deve rejeitar)
+$ python seguranca.py verify <dir_temp>/declaracao.txt <dir_temp>/equipe_b_pub.pem <dir_temp>/declaracao.sig
+INVALIDA: A assinatura digital é inválida para o documento ou chave pública informados.
+Exit code: 1
+
+[Passo 2.6 — T102 & T105 / R03, R06] Adulteração de 1 byte no documento assinado
+(Adicionado 1 byte ao final de <dir_temp>/declaracao.txt)
+
+$ python seguranca.py check <dir_temp>/declaracao.txt fc9d8f7a75476ea69dd74e475597569c5b02fbeadfa40b33ff63d8ee35f5110a
+DIVERGENTE: O hash SHA-256 do documento não corresponde à referência.
+  Esperado:  fc9d8f7a75476ea69dd74e475597569c5b02fbeadfa40b33ff63d8ee35f5110a
+  Calculado: a0f50e1ff32659183fa974a2738dbbe6834aba9d6dca8c399c5acf77979f80d3
+Exit code: 1
+
+$ python seguranca.py verify <dir_temp>/declaracao.txt <dir_temp>/equipe_a_pub.pem <dir_temp>/declaracao.sig
+INVALIDA: A assinatura digital é inválida para o documento ou chave pública informados.
+Exit code: 1
+
+[Passo 2.7 — Validação de Tratamento de Erros (assinatura truncada de 63 bytes e chave trocada)]
+$ python seguranca.py verify exemplos/declaracao_ficticia.txt <dir_temp>/equipe_a_pub.pem <dir_temp>/declaracao_63b.sig
+INVALIDA: A assinatura digital é inválida (tamanho esperado: 64 bytes; tamanho recebido: 63 bytes).
+Exit code: 1
+
+$ python seguranca.py verify exemplos/declaracao_ficticia.txt <dir_temp>/equipe_a_priv.pem <dir_temp>/declaracao.sig
+ERRO: Chave incompatível em '<dir_temp>/equipe_a_priv.pem': foi fornecida uma chave privada, mas a verificação exige uma chave pública Ed25519 (PEM SubjectPublicKeyInfo).
+Exit code: 2
+
+================================================================================
+FIM DO ROTEIRO — DIRETÓRIO TEMPORÁRIO REMOVIDO COM SUCESSO
+================================================================================

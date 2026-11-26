@@ -1,0 +1,23 @@
+# Ambientes virtuais
+.venv/
+venv/
+ENV/
+
+# Cache e artefatos Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Artefatos criptográficos gerados em execução (NUNCA versionar chaves privadas)
+*.pem
+*.key
+*.sig
+
+# Arquivos de sistema operacional e editores
+.DS_Store
+Thumbs.db
+*.swp
+*~

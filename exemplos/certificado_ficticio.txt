@@ -1,0 +1,29 @@
+========================================================================
+              INSTITUTO FICTÍCIO DE TECNOLOGIA — IFTEC
+            DIRETORIA DE EXTENSÃO E FORMAÇÃO CONTINUADA
+========================================================================
+
+                CERTIFICADO DE CONCLUSÃO DE CURSO LIVRE
+
+Certificamos que PARTICIPANTE EXEMPLO OLIVEIRA, matrícula institucional
+fictícia nº 20269998877, concluiu com aproveitamento integral o curso de
+extensão "Fundamentos de Criptografia Moderna e Assinaturas Digitais",
+realizado na modalidade presencial com carga horária total de 40 horas.
+
+Conteúdo Programático Resumido:
+1. Funções de Resumo Criptográfico (Família SHA-2 e propriedades).
+2. Verificação de Integridade em Tempo Constante.
+3. Criptografia Assimétrica em Curvas Elípticas (Edwards25519 / RFC 8032).
+4. Formatos de Codificação de Chaves (ASN.1 DER, PEM, PKCS#8 e SPKI).
+5. Boas Práticas de Gestão de Chaves e Infraestrutura de Chaves Públicas.
+
+Registro Fictício do Certificado: CERT-IFTEC-2026-90042
+Nota Final Obtida: 9,5 (Nove vírgula cinco)
+
+Aviso: Documento estritamente ilustrativo e sem validade jurídica,
+elaborado sem dados pessoais reais para testes da ferramenta CLI.
+
+Cidade Exemplo - UF, 26 de novembro de 2026.
+
+Secretaria de Extensão Universitária (Documento Fictício de Exemplo)
+========================================================================

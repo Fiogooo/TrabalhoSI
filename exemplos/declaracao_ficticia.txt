@@ -1,0 +1,27 @@
+========================================================================
+              UNIVERSIDADE FICTÍCIA DO BRASIL — UFBRA
+          PRÓ-REITORIA DE GRADUAÇÃO E REGISTRO ACADÊMICO
+========================================================================
+
+                      DECLARAÇÃO DE MATRÍCULA
+
+Declaramos, para os devidos fins acadêmicos, que ESTUDANTE FICTÍCIO DA
+SILVA, portador(a) do registro acadêmico (matrícula) nº 20260001234,
+encontra-se regularmente matriculado(a) no curso de Bacharelado em
+Ciência da Computação, cursando a disciplina de Segurança da Informação
+(código INF-0401) no período letivo vigente.
+
+Dados do Documento:
+- Código de Controle Interno: DECL-2026-0001-FICTICIO
+- Instituição: Universidade Fictícia do Brasil (Unidade Acadêmica Central)
+- Situação cadastral: Regular
+- Carga horária do componente curricular: 60 horas-aula
+
+Observação: Este documento contém exclusivamente dados fictícios criados
+para validação técnica de integridade (SHA-256) e assinatura digital
+(Ed25519) no Trabalho Prático da disciplina de Segurança da Informação.
+
+Cidade Exemplo - UF, 26 de novembro de 2026.
+
+Coordenação de Registros Acadêmicos (Documento Fictício de Exemplo)
+========================================================================
