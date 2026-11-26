@@ -2,8 +2,8 @@
 
 ## 7.1 Identificação
 
-- **Integrantes:** Diogo Aires | `[PREENCHER: Integrante 2]` | `[PREENCHER: Integrante 3]`
-- **Turma:** `[PREENCHER: Turma]`
+- **Integrantes:** Diogo Aires de Souza Filho | Keylla Cileny Gomes da Paixão 
+- **Turma:** Segurança da Informação 2026
 - **Linguagem:** Python 3.x (Python 3.10+)
 - **Repositório:** https://github.com/Fiogooo/TrabalhoSI
 
