@@ -1,0 +1,194 @@
+﻿=== T01 - INSTALACAO, CONFIGURACAO DO AMBIENTE E EXECUCAO INICIAL ===
+Data/Hora: 2026-12-03 20:08:25 -04:00
+Repositorio: https://github.com/sabrinafrazao/trabalho-seguranca (tag v1.0-entrega)
+Diretorio local: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado
+
+Nota sobre criacao do venv e instalacao:
+- O comando generico 'python' no PATH apontava para o stub WindowsApps (C:\Users\creme\AppData\Local\Microsoft\WindowsApps\python.exe).
+- Foi utilizado o interpretador CPython 3.14.5 instalado via uv (C:\Users\creme\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\python.exe) para executar '-m venv .venv'.
+- Em seguida executou-se '.venv\Scripts\python.exe -m pip install -r requirements.txt' (codigo de saida: 0), instalando cryptography 51.0.0 e pytest 9.2.0 (e dependencias cffi, colorama, iniconfig, packaging, pluggy, pycparser, pygments).
+- Nenhuma alteracao de codigo ou arquivo versionado foi necessaria.
+
+------------------------------------------------------------
+[Git - Verificacao de tag e commit]
+Comando: git rev-parse HEAD; git rev-list -n 1 v1.0-entrega; git describe --tags --exact-match
+Saida:
+HEAD: 387d67e0b2cd9b53b15548bb89f759da0aebcfaa
+v1.0-entrega: 387d67e0b2cd9b53b15548bb89f759da0aebcfaa
+describe: v1.0-entrega
+Status PowerShell ($?): True | Codigo de saida ($LASTEXITCODE): 0
+
+------------------------------------------------------------
+[Git - Status do repositorio (apos criar .venv)]
+Comando: git status --short --branch
+Saida:
+## HEAD (no branch)
+Status PowerShell ($?): True | Codigo de saida ($LASTEXITCODE): 0
+
+------------------------------------------------------------
+[Python e pacotes instalados no .venv]
+Comando: .\.venv\Scripts\python.exe --version; .\.venv\Scripts\python.exe -m pip show cryptography pytest
+Saida:
+Python 3.14.5
+Name: cryptography
+Version: 51.0.0
+Summary: cryptography is a package which provides cryptographic recipes and primitives to Python developers.
+Home-page: https://github.com/pyca/cryptography
+Author: 
+Author-email: The Python Cryptographic Authority and individual contributors <cryptography-dev@python.org>
+License-Expression: Apache-2.0 OR BSD-3-Clause
+Location: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Lib\site-packages
+Requires: cffi
+Required-by: 
+---
+Name: pytest
+Version: 9.2.0
+Summary: pytest: simple powerful testing with Python
+Home-page: https://docs.pytest.org/en/latest/
+Author: Brianna Laugher, Bruno Oliveira, Floris Bruynooghe, Freya Bruhin, Holger Krekel, Others (See AUTHORS), Ronny Pfannschmidt
+Author-email: 
+License-Expression: MIT
+Location: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Lib\site-packages
+Requires: colorama, iniconfig, packaging, pluggy, pygments
+Required-by:
+Status PowerShell ($?): True | Codigo de saida ($LASTEXITCODE): 0
+
+------------------------------------------------------------
+[CLI --help]
+Comando: .\.venv\Scripts\python.exe src/seguranca.py --help
+Saida:
+usage: seguranca [-h] COMANDO ...
+
+Ferramenta de integridade (SHA-256) e assinatura digital (Ed25519).
+
+positional arguments:
+  COMANDO
+    keygen    gera um par de chaves Ed25519 (R01)
+    hash      calcula o SHA-256 de um arquivo (R02)
+    check     compara o SHA-256 com um valor de referência (R03)
+    sign      assina um arquivo com a chave privada (R04)
+    verify    verifica uma assinatura com a chave pública (R05/R06)
+
+options:
+  -h, --help  show this help message and exit
+
+Códigos de saída: 0 = sucesso, 1 = verificação falhou, 2 = erro.
+Status PowerShell ($?): True | Codigo de saida ($LASTEXITCODE): 0
+
+------------------------------------------------------------
+[CLI keygen --help]
+Comando: .\.venv\Scripts\python.exe src/seguranca.py keygen --help
+Saida:
+usage: seguranca keygen [-h] [--force] chave_privada chave_publica
+
+positional arguments:
+  chave_privada  arquivo de saída da chave privada (PEM PKCS#8)
+  chave_publica  arquivo de saída da chave pública (PEM SPKI)
+
+options:
+  -h, --help     show this help message and exit
+  --force        sobrescreve arquivos existentes
+Status PowerShell ($?): True | Codigo de saida ($LASTEXITCODE): 0
+
+------------------------------------------------------------
+[CLI hash --help]
+Comando: .\.venv\Scripts\python.exe src/seguranca.py hash --help
+Saida:
+usage: seguranca hash [-h] arquivo
+
+positional arguments:
+  arquivo
+
+options:
+  -h, --help  show this help message and exit
+Status PowerShell ($?): True | Codigo de saida ($LASTEXITCODE): 0
+
+------------------------------------------------------------
+[CLI check --help]
+Comando: .\.venv\Scripts\python.exe src/seguranca.py check --help
+Saida:
+usage: seguranca check [-h] arquivo hash_referencia
+
+positional arguments:
+  arquivo
+  hash_referencia  hash SHA-256 de referência (64 hexadecimais)
+
+options:
+  -h, --help       show this help message and exit
+Status PowerShell ($?): True | Codigo de saida ($LASTEXITCODE): 0
+
+------------------------------------------------------------
+[CLI sign --help]
+Comando: .\.venv\Scripts\python.exe src/seguranca.py sign --help
+Saida:
+usage: seguranca sign [-h] [--force] arquivo chave_privada assinatura
+
+positional arguments:
+  arquivo
+  chave_privada  chave privada Ed25519 (PEM PKCS#8)
+  assinatura     arquivo de saída da assinatura (64 bytes)
+
+options:
+  -h, --help     show this help message and exit
+  --force        sobrescreve a assinatura se já existir
+Status PowerShell ($?): True | Codigo de saida ($LASTEXITCODE): 0
+
+------------------------------------------------------------
+[CLI verify --help]
+Comando: .\.venv\Scripts\python.exe src/seguranca.py verify --help
+Saida:
+usage: seguranca verify [-h] arquivo chave_publica assinatura
+
+positional arguments:
+  arquivo
+  chave_publica  chave pública Ed25519 (PEM SPKI)
+  assinatura     arquivo de assinatura (64 bytes)
+
+options:
+  -h, --help     show this help message and exit
+Status PowerShell ($?): True | Codigo de saida ($LASTEXITCODE): 0
+
+------------------------------------------------------------
+[Suite de testes automatizados (pytest -q)]
+Comando: .\.venv\Scripts\python.exe -m pytest -q
+Saida:
+...........................F......                                       [100%]
+================================== FAILURES ===================================
+_______________________ test_interoperabilidade_openssl _______________________
+
+cli = <function cli.<locals>._executar at 0x000001DF360A3950>
+documento = WindowsPath('C:/Users/creme/AppData/Local/Temp/pytest-of-creme/pytest-0/test_interoperabilidade_openss0/certificado_ficticio.txt')
+chaves = (WindowsPath('C:/Users/creme/AppData/Local/Temp/pytest-of-creme/pytest-0/test_interoperabilidade_openss0/privada.pem'), WindowsPath('C:/Users/creme/AppData/Local/Temp/pytest-of-creme/pytest-0/test_interoperabilidade_openss0/publica.pem'))
+tmp_path = WindowsPath('C:/Users/creme/AppData/Local/Temp/pytest-of-creme/pytest-0/test_interoperabilidade_openss0')
+
+    @pytest.mark.skipif(OPENSSL is None, reason="openssl não instalado")
+    def test_interoperabilidade_openssl(cli, documento, chaves, tmp_path):
+        openssl = OPENSSL
+        priv, pub = chaves
+        # 1) assinatura da ferramenta verificada pelo OpenSSL
+        sig = tmp_path / "nossa.sig"
+        cli("sign", documento, priv, sig)
+        r = subprocess.run([openssl, "pkeyutl", "-verify", "-pubin", "-inkey", str(pub),
+                            "-rawin", "-in", str(documento), "-sigfile", str(sig)],
+                           capture_output=True, text=True)
+>       assert r.returncode == 0, r.stdout + r.stderr
+E       AssertionError:       0 [main] openssl (21756) C:\Program Files\Git\usr\bin\openssl.exe: *** fatal error - NtCreateDirectoryObject(\BaseNamedObjects\msys-2.0S5-1888ae32e00d56aa): 0xC0000022
+E         
+E       assert 3221225794 == 0
+E        +  where 3221225794 = CompletedProcess(args=['C:\\Program Files\\Git\\usr\\bin\\openssl.exe', 'pkeyutl', '-verify', '-pubin', '-inkey', 'C:\...openssl.exe: *** fatal error - NtCreateDirectoryObject(\\BaseNamedObjects\\msys-2.0S5-1888ae32e00d56aa): 0xC0000022\n').returncode
+
+tests\test_adicionais.py:239: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_adicionais.py::test_interoperabilidade_openssl - AssertionE...
+1 failed, 33 passed in 34.34s
+Status PowerShell ($?): True | Codigo de saida ($LASTEXITCODE): 1
+
+------------------------------------------------------------
+[Suite de testes automatizados (pytest -q) com OpenSSL MinGW64 no PATH]
+Observacao: Na execucao anterior, tests/test_adicionais.py localizou 'C:\Program Files\Git\usr\bin\openssl.exe' (MSYS2) antes de 'mingw64\bin\openssl.exe', e o binario MSYS2 falhou no ambiente isolado (0xC0000022 em NtCreateDirectoryObject). Adicionando 'C:\Program Files\Git\mingw64\bin' ao PATH para que shutil.which('openssl') resolva o binario nativo Windows (OpenSSL 3.5.6):
+Comando: $env:PATH = "C:\Program Files\Git\mingw64\bin;$env:PATH"; .\.venv\Scripts\python.exe -m pytest -q
+Saida:
+..................................                                       [100%]
+34 passed in 37.05s
+Status PowerShell ($?): True | Codigo de saida ($LASTEXITCODE): 0
+

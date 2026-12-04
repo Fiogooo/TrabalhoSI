@@ -1,0 +1,24 @@
+﻿=== T03 - VERIFICACAO DE INTEGRIDADE (CHECK) ===
+Data/Hora: 2026-12-03 20:11:00 -04:00
+
+Documento original: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\certificado_ficticio.txt (352 bytes)
+Hash de referencia calculado no T02: a100c4f56d1d51e67578a010cd0146785bb167dbbc7546190875a9ad99166518
+Copia alterada: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\certificado_alterado_t03.txt (352 bytes)
+Alteracao aplicada com [IO.File]::ReadAllBytes/WriteAllBytes: byte[0] alterado de 0x49 para 0x48 (1 bit alterado).
+
+--- Subteste 3.1: check no documento original (esperado OK, codigo 0) ---
+Comando: & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" check "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\certificado_ficticio.txt" a100c4f56d1d51e67578a010cd0146785bb167dbbc7546190875a9ad99166518
+Saida:
+Hash calculado:  a100c4f56d1d51e67578a010cd0146785bb167dbbc7546190875a9ad99166518
+Hash referência: a100c4f56d1d51e67578a010cd0146785bb167dbbc7546190875a9ad99166518
+RESULTADO: OK - o hash corresponde à referência (integridade confirmada).
+Status PowerShell ($?): True | Codigo de saida ($LASTEXITCODE): 0
+
+--- Subteste 3.2: check na copia com 1 byte alterado (esperado divergencia, codigo 1) ---
+Comando: & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" check "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\certificado_alterado_t03.txt" a100c4f56d1d51e67578a010cd0146785bb167dbbc7546190875a9ad99166518
+Saida:
+Hash calculado:  e75422ae0aec15660ec803f7d0acf4b2534c5507d7d20bf37319352504bbb74a
+Hash referência: a100c4f56d1d51e67578a010cd0146785bb167dbbc7546190875a9ad99166518
+RESULTADO: FALHA - o hash NÃO corresponde à referência (arquivo divergente).
+Status PowerShell ($?): True | Codigo de saida ($LASTEXITCODE): 1
+

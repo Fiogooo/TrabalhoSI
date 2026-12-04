@@ -1,0 +1,168 @@
+========================================================================
+TESTE T08 - INTEROPERABILIDADE (Ed25519 / RFC 8032)
+Validacao Cruzada - IFAM Seguranca da Informacao - Grupo 5
+Data/Hora: 2026-12-03 20:12:06 -04:00
+========================================================================
+
+[0] CONTEXTO E VERSOES
+TrabalhoSI repo: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\TrabalhoSI
+TrabalhoSI main: 38863c5bb37a1ad76c1a89d5dae9ba3ac8907dde
+TrabalhoSI tag v1.0-entrega: 38863c5bb37a1ad76c1a89d5dae9ba3ac8907dde (identico a main: True)
+TrabalhoSI venv: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\venv_trabalhosi\Scripts\python.exe (Python 3.14.5 | cryptography 50.0.2)
+Avaliado repo: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado
+Avaliado HEAD: 387d67e0b2cd9b53b15548bb89f759da0aebcfaa
+Avaliado tag v1.0-entrega: 387d67e0b2cd9b53b15548bb89f759da0aebcfaa
+Avaliado venv: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe (Python 3.14.5 | cryptography 51.0.0)
+OpenSSL: C:\Program Files\Git\mingw64\bin\openssl.exe (OpenSSL 3.5.6 7 Apr 2026 (Library: OpenSSL 3.5.6 7 Apr 2026))
+
+PS> Copy-Item -LiteralPath 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\exemplos\certificado_ficticio.txt' -Destination 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\certificado_ficticio.txt' -Force
+Documento copiado: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\certificado_ficticio.txt
+Tamanho: 352 bytes | SHA-256: a100c4f56d1d51e67578a010cd0146785bb167dbbc7546190875a9ad99166518
+
+========================================================================
+PARTE 1: SENTIDO PRINCIPAL (TrabalhoSI assina -> Avaliada verifica)
+========================================================================
+
+------------------------------------------------------------------------
+[1.1] TrabalhoSI gera par de chaves Ed25519
+Diretorio: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\TrabalhoSI
+PS> & 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\venv_trabalhosi\Scripts\python.exe' seguranca.py keygen 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\principal\trabalhosi_priv.pem' 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\principal\trabalhosi_pub.pem'
+--- SAIDA ---
+OK: Par de chaves Ed25519 gerado com sucesso.
+  Chave privada (PKCS#8): C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\principal\trabalhosi_priv.pem
+  Chave pública (SPKI):   C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\principal\trabalhosi_pub.pem
+--- STATUS ---
+$? = True | $LASTEXITCODE = 0
+
+------------------------------------------------------------------------
+[1.2] TrabalhoSI assina documento original
+Diretorio: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\TrabalhoSI
+PS> & 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\venv_trabalhosi\Scripts\python.exe' seguranca.py sign 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\certificado_ficticio.txt' 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\principal\trabalhosi_priv.pem' 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\principal\trabalhosi_doc.sig'
+--- SAIDA ---
+OK: Documento assinado com sucesso (64 bytes gravados em 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\principal\trabalhosi_doc.sig').
+--- STATUS ---
+$? = True | $LASTEXITCODE = 0
+
+------------------------------------------------------------------------
+[1.3] Conferencia dos artefatos gerados pelo TrabalhoSI (sem expor chave privada)
+Assinatura: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\principal\trabalhosi_doc.sig
+Tamanho da assinatura: 64 bytes (esperado: 64 bytes binarios) | SHA-256: 71b3bbd3dd2d4c995850217d13c3ebf5e3170d7088c53553e58c864010465ba2
+Chave privada (C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\principal\trabalhosi_priv.pem) - APENAS delimitadores PEM:
+  Primeira linha: -----BEGIN PRIVATE KEY-----
+  Ultima linha:   -----END PRIVATE KEY-----
+Chave publica (C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\principal\trabalhosi_pub.pem) - PEM completo (SubjectPublicKeyInfo):
+-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEABEnfzh4pFsd7Ek812jsCaiIedjV/sGIOlaqav3jHth8=
+-----END PUBLIC KEY-----
+
+------------------------------------------------------------------------
+[1.3b] Conferencia independente da chave publica PEM via OpenSSL
+Diretorio: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\principal
+PS> & 'C:\Program Files\Git\mingw64\bin\openssl.exe' pkey -pubin -in 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\principal\trabalhosi_pub.pem' -text -noout
+--- SAIDA ---
+ED25519 Public-Key:
+pub:
+    04:49:df:ce:1e:29:16:c7:7b:12:4f:35:da:3b:02:
+    6a:22:1e:76:35:7f:b0:62:0e:95:aa:9a:bf:78:c7:
+    b6:1f
+--- STATUS ---
+$? = True | $LASTEXITCODE = 0
+
+------------------------------------------------------------------------
+[1.4] Ferramenta AVALIADA verifica assinatura gerada pelo TrabalhoSI (esperado: codigo 0)
+Diretorio: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado
+PS> & 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe' src/seguranca.py verify 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\certificado_ficticio.txt' 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\principal\trabalhosi_pub.pem' 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\principal\trabalhosi_doc.sig'
+--- SAIDA ---
+RESULTADO: ASSINATURA VÁLIDA - o arquivo é íntegro e foi assinado pela chave privada correspondente.
+--- STATUS ---
+$? = True | $LASTEXITCODE = 0
+
+========================================================================
+PARTE 2: CONTROLE NEGATIVO (1 byte alterado -> Avaliada rejeita)
+========================================================================
+
+------------------------------------------------------------------------
+[2.1] Alteracao de 1 byte na copia do documento via [IO.File]::ReadAllBytes/WriteAllBytes
+PS> $bytes = [IO.File]::ReadAllBytes('C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\certificado_ficticio.txt'); $bytes[0] = $bytes[0] -bxor 1; [IO.File]::WriteAllBytes('C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\principal\certificado_adulterado.txt', $bytes)
+Byte[0] original: 0x49 -> adulterado: 0x48
+Arquivo adulterado: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\principal\certificado_adulterado.txt
+Tamanho: 352 bytes | SHA-256: e75422ae0aec15660ec803f7d0acf4b2534c5507d7d20bf37319352504bbb74a (divergente do original: True)
+
+------------------------------------------------------------------------
+[2.2] Ferramenta AVALIADA verifica documento adulterado com assinatura do TrabalhoSI (esperado: codigo 1)
+Diretorio: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado
+PS> & 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe' src/seguranca.py verify 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\principal\certificado_adulterado.txt' 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\principal\trabalhosi_pub.pem' 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\principal\trabalhosi_doc.sig'
+--- SAIDA ---
+RESULTADO: ASSINATURA INVÁLIDA - o arquivo foi alterado, a assinatura não corresponde ou a chave pública não é a do signatário.
+--- STATUS ---
+$? = False | $LASTEXITCODE = 1
+
+========================================================================
+PARTE 3: SENTIDO INVERSO (Avaliada assina -> TrabalhoSI verifica)
+========================================================================
+
+------------------------------------------------------------------------
+[3.1] Ferramenta AVALIADA gera par de chaves Ed25519
+Diretorio: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado
+PS> & 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe' src/seguranca.py keygen 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\inverso\avaliado_priv.pem' 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\inverso\avaliado_pub.pem'
+--- SAIDA ---
+Par de chaves Ed25519 gerado com sucesso.
+  Chave privada (PEM PKCS#8):               C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\inverso\avaliado_priv.pem
+  Chave pública (PEM SubjectPublicKeyInfo): C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\inverso\avaliado_pub.pem
+ATENÇÃO: mantenha a chave privada em sigilo.
+--- STATUS ---
+$? = True | $LASTEXITCODE = 0
+
+------------------------------------------------------------------------
+[3.2] Ferramenta AVALIADA assina documento original
+Diretorio: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado
+PS> & 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe' src/seguranca.py sign 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\certificado_ficticio.txt' 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\inverso\avaliado_priv.pem' 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\inverso\avaliado_doc.sig'
+--- SAIDA ---
+Arquivo assinado com sucesso. Assinatura (64 bytes) gravada em: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\inverso\avaliado_doc.sig
+--- STATUS ---
+$? = True | $LASTEXITCODE = 0
+
+------------------------------------------------------------------------
+[3.3] Conferencia dos artefatos gerados pela ferramenta AVALIADA (sem expor chave privada)
+Assinatura: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\inverso\avaliado_doc.sig
+Tamanho da assinatura: 64 bytes (esperado: 64 bytes binarios) | SHA-256: 5709893e8fe91d2baa74705ab2f200c611383f1ad57db2970e227bd9431eed0e
+Chave privada (C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\inverso\avaliado_priv.pem) - APENAS delimitadores PEM:
+  Primeira linha: -----BEGIN PRIVATE KEY-----
+  Ultima linha:   -----END PRIVATE KEY-----
+Chave publica (C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\inverso\avaliado_pub.pem) - PEM completo (SubjectPublicKeyInfo):
+-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAsj+sACL44xBy28ci5++rwNhzxoBWptG2MFWT4fMWKh4=
+-----END PUBLIC KEY-----
+
+------------------------------------------------------------------------
+[3.4] TrabalhoSI verifica assinatura gerada pela ferramenta AVALIADA (esperado: codigo 0)
+Diretorio: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\TrabalhoSI
+PS> & 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\venv_trabalhosi\Scripts\python.exe' seguranca.py verify 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\certificado_ficticio.txt' 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\inverso\avaliado_pub.pem' 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\inverso\avaliado_doc.sig'
+--- SAIDA ---
+VALIDA: A assinatura digital é válida.
+--- STATUS ---
+$? = True | $LASTEXITCODE = 0
+
+------------------------------------------------------------------------
+[3.5] Controle negativo inverso: TrabalhoSI verifica documento adulterado com assinatura da AVALIADA (esperado: codigo 1)
+Diretorio: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\TrabalhoSI
+PS> & 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\venv_trabalhosi\Scripts\python.exe' seguranca.py verify 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\inverso\certificado_adulterado.txt' 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\inverso\avaliado_pub.pem' 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\t08\inverso\avaliado_doc.sig'
+--- SAIDA ---
+INVALIDA: A assinatura digital é inválida para o documento ou chave pública informados.
+--- STATUS ---
+$? = False | $LASTEXITCODE = 1
+
+========================================================================
+RESUMO T08
+========================================================================
+1.1 TrabalhoSI keygen:                       exit=0
+1.2 TrabalhoSI sign (64 bytes=64):     exit=0
+1.4 Avaliada verify (principal):             exit=0 (esperado: 0)
+2.2 Avaliada verify (controle negativo):     exit=1 (esperado: 1)
+3.1 Avaliada keygen:                         exit=0
+3.2 Avaliada sign (64 bytes=64):       exit=0
+3.4 TrabalhoSI verify (inverso):             exit=0 (esperado: 0)
+3.5 TrabalhoSI verify (negativo inverso):    exit=1 (esperado: 1)
+
+git status --short (TrabalhoSI): (limpo)
+git status --short (avaliado):   (limpo)

@@ -1,0 +1,40 @@
+﻿=== DESCOBERTA DE AMBIENTE ===
+Data/Hora: 2026-12-03 20:06:11 -04:00
+
+--- Sistema Operacional ---
+OSVersion: Microsoft Windows NT 10.0.26200.0
+64-bit OS: True
+Registry ProductName: Windows 10 Pro
+DisplayVersion: 25H2
+CurrentBuild: 26200.9974
+
+--- PowerShell ---
+Name                           Value                                                                                   
+----                           -----                                                                                   
+PSVersion                      5.1.26100.9818                                                                          
+PSEdition                      Desktop                                                                                 
+PSCompatibleVersions           {1.0, 2.0, 3.0, 4.0...}                                                                 
+BuildVersion                   10.0.26100.9818                                                                         
+CLRVersion                     4.0.30319.42000                                                                         
+WSManStackVersion              3.0                                                                                     
+PSRemotingProtocolVersion      2.3                                                                                     
+SerializationVersion           1.1.0.1
+
+--- Python ---
+where.exe python -> C:\Users\creme\AppData\Local\Microsoft\WindowsApps\python.exe (stub/AppExecLink do WindowsApps)
+uv --version: uv 0.11.16 (135a36367 2026-05-21 x86_64-pc-windows-msvc)
+uv python list --only-installed:
+cpython-3.14.5-windows-x86_64-none     C:\Users\creme\.local\bin\python3.14.exe
+cpython-3.14.5-windows-x86_64-none     C:\Users\creme\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\python.exe
+cpython-3.12.13-windows-x86_64-none    C:\Users\creme\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe
+CPython 3.12: C:\Users\creme\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe -> Python 3.12.13
+CPython 3.14: C:\Users\creme\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\python.exe -> Python 3.14.5
+
+--- Git ---
+git path: C:\Program Files\Git\cmd\git.exe
+git --version: git version 2.54.0.windows.1
+
+--- OpenSSL ---
+OpenSSL (Git MinGW64): C:\Program Files\Git\mingw64\bin\openssl.exe
+Versao: OpenSSL 3.5.6 7 Apr 2026 (Library: OpenSSL 3.5.6 7 Apr 2026)
+Nota: C:\Program Files\Git\usr\bin\openssl.exe (MSYS2) tambem existe, mas sera usado C:\Program Files\Git\mingw64\bin\openssl.exe (MinGW64 nativo Windows).

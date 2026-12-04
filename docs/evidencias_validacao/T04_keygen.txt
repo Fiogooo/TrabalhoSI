@@ -1,0 +1,54 @@
+﻿=== T04 - GERACAO DE PAR DE CHAVES ED25519 (KEYGEN) ===
+Data/Hora: 2026-12-03 20:11:43 -04:00
+
+Comando: & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" keygen "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\chave_privada_t04.pem" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\chave_publica_t04.pem"
+Saida:
+Par de chaves Ed25519 gerado com sucesso.
+  Chave privada (PEM PKCS#8):               C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\chave_privada_t04.pem
+  Chave pública (PEM SubjectPublicKeyInfo): C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\chave_publica_t04.pem
+ATENÇÃO: mantenha a chave privada em sigilo.
+Status PowerShell ($?): True | Codigo de saida ($LASTEXITCODE): 0
+
+--- Inspecao segura da chave privada (APENAS delimitadores PEM; conteudo secreto omitido) ---
+Arquivo: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\chave_privada_t04.pem (tamanho: 119 bytes, linhas nao-vazias: 3)
+Primeira linha (delimitador inicio): -----BEGIN PRIVATE KEY-----
+Ultima linha   (delimitador fim):    -----END PRIVATE KEY-----
+
+--- Validacao da chave privada via OpenSSL (openssl pkey -pubout, sem expor chave privada) ---
+Comando: & "C:\Program Files\Git\mingw64\bin\openssl.exe" pkey -in "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\chave_privada_t04.pem" -pubout
+Saida (chave publica derivada da privada):
+-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAFFqI+E6PFYcYqlvlyZnIQSZZ+/JS8hLRILCw3Hs7fjc=
+-----END PUBLIC KEY-----
+Status PowerShell ($?): True | Codigo de saida ($LASTEXITCODE): 0
+Chave publica derivada pelo OpenSSL identica a chave_publica_t04.pem: True
+
+--- Validacao PKCS#8 / SPKI Ed25519 via Python cryptography (sem expor chave privada) ---
+Privada carregada como Ed25519PrivateKey (PKCS#8 sem senha): True
+Publica carregada como Ed25519PublicKey (SPKI): True
+Publica derivada corresponde exatamente ao arquivo PEM: True
+Status PowerShell ($?): True | Codigo de saida ($LASTEXITCODE): 0
+
+--- Inspecao da chave publica (PEM SubjectPublicKeyInfo) ---
+Arquivo: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\chave_publica_t04.pem (tamanho: 113 bytes)
+-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAFFqI+E6PFYcYqlvlyZnIQSZZ+/JS8hLRILCw3Hs7fjc=
+-----END PUBLIC KEY-----
+
+Comando: & "C:\Program Files\Git\mingw64\bin\openssl.exe" asn1parse -in "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\chave_publica_t04.pem"
+Saida:
+    0:d=0  hl=2 l=  42 cons: SEQUENCE          
+    2:d=1  hl=2 l=   5 cons: SEQUENCE          
+    4:d=2  hl=2 l=   3 prim: OBJECT            :ED25519
+    9:d=1  hl=2 l=  33 prim: BIT STRING
+Status PowerShell ($?): True | Codigo de saida ($LASTEXITCODE): 0
+
+Comando: & "C:\Program Files\Git\mingw64\bin\openssl.exe" pkey -pubin -in "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\chave_publica_t04.pem" -text -noout
+Saida:
+ED25519 Public-Key:
+pub:
+    14:5a:88:f8:4e:8f:15:87:18:aa:5b:e5:c9:99:c8:
+    41:26:59:fb:f2:52:f2:12:d1:20:b0:b0:dc:7b:3b:
+    7e:37
+Status PowerShell ($?): True | Codigo de saida ($LASTEXITCODE): 0
+

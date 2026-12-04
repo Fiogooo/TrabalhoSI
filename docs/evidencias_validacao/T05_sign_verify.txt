@@ -1,0 +1,22 @@
+﻿=== T05 - ASSINATURA E VERIFICACAO DE DOCUMENTO ORIGINAL (SIGN + VERIFY) ===
+Data/Hora: 2026-12-03 20:11:44 -04:00
+
+--- Subteste 5.1: Assinatura (sign) ---
+Comando: & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" sign "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\certificado_ficticio.txt" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\chave_privada_t04.pem" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\certificado_t05.sig"
+Saida:
+Arquivo assinado com sucesso. Assinatura (64 bytes) gravada em: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\certificado_t05.sig
+Status PowerShell ($?): True | Codigo de saida ($LASTEXITCODE): 0
+Tamanho exato da assinatura (C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\certificado_t05.sig): 64 bytes (esperado: 64 bytes -> True)
+
+--- Subteste 5.2: Verificacao (verify) com a ferramenta avaliada ---
+Comando: & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" verify "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\certificado_ficticio.txt" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\chave_publica_t04.pem" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\certificado_t05.sig"
+Saida:
+RESULTADO: ASSINATURA VÁLIDA - o arquivo é íntegro e foi assinado pela chave privada correspondente.
+Status PowerShell ($?): True | Codigo de saida ($LASTEXITCODE): 0
+
+--- Conferencia independente via OpenSSL (Ed25519 puro, -rawin) ---
+Comando: & "C:\Program Files\Git\mingw64\bin\openssl.exe" pkeyutl -verify -pubin -inkey "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\chave_publica_t04.pem" -rawin -in "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\certificado_ficticio.txt" -sigfile "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\certificado_t05.sig"
+Saida:
+Signature Verified Successfully
+Status PowerShell ($?): True | Codigo de saida ($LASTEXITCODE): 0
+

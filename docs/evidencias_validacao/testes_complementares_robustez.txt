@@ -1,0 +1,428 @@
+================================================================================
+TESTES COMPLEMENTARES DE ROBUSTEZ (FORA DA MATRIZ OBRIGATORIA T01-T08)
+Validacao Cruzada - Grupo 5 (sabrinafrazao/trabalho-seguranca, tag v1.0-entrega)
+================================================================================
+Data/Hora da execucao : 2026-12-03 20:14:04 -04:00
+Python (.venv avaliado): Python 3.14.5
+OpenSSL (MinGW64)      : OpenSSL 3.5.6 7 Apr 2026 (Library: OpenSSL 3.5.6 7 Apr 2026)
+Repositorio avaliado   : C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado (somente leitura)
+Pasta de artefatos     : C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez
+Referencia documental  : avaliado\README.md (Secoes 3, 4 e 8)
+  - Codigo 0: Sucesso (operacao concluida, hash corresponde ou assinatura valida)
+  - Codigo 1: Verificacao falhou (hash divergente ou assinatura invalida)
+  - Codigo 2: Erro (arquivo inexistente, caminho invalido, chave incompativel,
+              assinatura malformada, argumentos incorretos, recusa de sobrescrita)
+  - Hash no check: 64 hex minusculos ou maiusculos aceitos como referencia (Secao 4)
+  - Seguranca das evidencias: NENHUM conteudo de chave privada (Ed25519 ou RSA) foi exibido ou gravado.
+
+--------------------------------------------------------------------------------
+METADADOS AUXILIARES DE EXECUCAO (VERIFICACOES DE ARTEFATOS)
+--------------------------------------------------------------------------------
+- Hash SHA-256 base (minusculas): a100c4f56d1d51e67578a010cd0146785bb167dbbc7546190875a9ad99166518
+- Hash SHA-256 base (maiusculas): A100C4F56D1D51E67578A010CD0146785BB167DBBC7546190875A9AD99166518
+- Tamanhos de assinatura (Cenario 4): valida=64 bytes | truncada=63 bytes | vazia=0 bytes
+- Geracao de chaves RSA 2048 via OpenSSL (Cenario 6):
+    Comando 1: & "C:\Program Files\Git\mingw64\bin\openssl.exe" genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out "...\artefatos\robustez\rsa_priv.pem" -> ExitCode=0
+    Comando 2: & "C:\Program Files\Git\mingw64\bin\openssl.exe" pkey -in "...\artefatos\robustez\rsa_priv.pem" -pubout -out "...\artefatos\robustez\rsa_pub.pem" -> ExitCode=0
+    Delimitadores PEM rsa_priv.pem: -----BEGIN PRIVATE KEY----- / -----END PRIVATE KEY----- (conteudo omitido)
+    Delimitadores PEM rsa_pub.pem : -----BEGIN PUBLIC KEY----- / -----END PUBLIC KEY-----
+- Diretorio inexistente nao_existe (Cenario 7): antes=False | apos keygen=False | apos sign=False
+- Verificacao de hashes na sobrescrita (Cenario 8):
+    sobrescrita_pub.pem antes        : fdb1cf4d300107c0a5dd3dd513266f1d8f2d4c4879c8558bc4ebb528386f75b4
+    sobrescrita_pub.pem sem --force  : fdb1cf4d300107c0a5dd3dd513266f1d8f2d4c4879c8558bc4ebb528386f75b4 (inalterado=True)
+    sobrescrita_pub.pem com --force  : 2e697f8ff963de59012dd8aaee446946763c4ec1a67566c9993fe6cca8f933f9 (sobrescrito=True)
+    sobrescrita.sig antes            : 329fc257f1b2853b24e0ed9a435b217156cd25515715101e11f3c9db13f7e3c0
+    sobrescrita.sig sem --force      : 329fc257f1b2853b24e0ed9a435b217156cd25515715101e11f3c9db13f7e3c0 (inalterado=True)
+    sobrescrita.sig com --force      : aa1beebde3cf00c027a8fddc189fed57e4f095225dc877c20953dd1693a2c10d (sobrescrito=True)
+
+================================================================================
+CENARIO: Preparacao
+================================================================================
+[PREP-1] Gerar par Ed25519 base
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" keygen C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\priv_ed25519.pem C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\pub_ed25519.pem
+  STDOUT            : 
+    Par de chaves Ed25519 gerado com sucesso.
+      Chave privada (PEM PKCS#8):               C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\priv_ed25519.pem
+      Chave pública (PEM SubjectPublicKeyInfo): C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\pub_ed25519.pem
+    ATENÇÃO: mantenha a chave privada em sigilo.
+  STDERR            : <vazio>
+  ExitCode / $?     : 0 ($? = True)
+  README esperado   : 0
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[PREP-2] Calcular hash SHA-256 base do documento
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" hash C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\certificado_ficticio.txt
+  STDOUT            : 
+    a100c4f56d1d51e67578a010cd0146785bb167dbbc7546190875a9ad99166518
+  STDERR            : <vazio>
+  ExitCode / $?     : 0 ($? = True)
+  README esperado   : 0
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[PREP-3] Assinar documento base com Ed25519
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" sign C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\certificado_ficticio.txt C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\priv_ed25519.pem C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\assinatura_valida.sig
+  STDOUT            : 
+    Arquivo assinado com sucesso. Assinatura (64 bytes) gravada em: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\assinatura_valida.sig
+  STDERR            : <vazio>
+  ExitCode / $?     : 0 ($? = True)
+  README esperado   : 0
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[PREP-4] Verificar assinatura base
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" verify C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\certificado_ficticio.txt C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\pub_ed25519.pem C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\assinatura_valida.sig
+  STDOUT            : 
+    RESULTADO: ASSINATURA VÁLIDA - o arquivo é íntegro e foi assinado pela chave privada correspondente.
+  STDERR            : <vazio>
+  ExitCode / $?     : 0 ($? = True)
+  README esperado   : 0
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+================================================================================
+CENARIO: 1. Arquivo inexistente
+================================================================================
+[R1.1] hash com documento inexistente
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" hash C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\nao_existe.txt
+  STDOUT            : <vazio>
+  STDERR            : 
+    ERRO: Arquivo não encontrado: 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\nao_existe.txt'.
+  ExitCode / $?     : 2 ($? = False)
+  README esperado   : 2
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[R1.2] check com documento inexistente
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" check C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\nao_existe.txt a100c4f56d1d51e67578a010cd0146785bb167dbbc7546190875a9ad99166518
+  STDOUT            : <vazio>
+  STDERR            : 
+    ERRO: Arquivo não encontrado: 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\nao_existe.txt'.
+  ExitCode / $?     : 2 ($? = False)
+  README esperado   : 2
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[R1.3] sign com documento inexistente
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" sign C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\nao_existe.txt C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\priv_ed25519.pem C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\out_1_3.sig
+  STDOUT            : <vazio>
+  STDERR            : 
+    ERRO: Arquivo não encontrado: 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\nao_existe.txt'.
+  ExitCode / $?     : 2 ($? = False)
+  README esperado   : 2
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[R1.4] sign com chave privada inexistente
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" sign C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\certificado_ficticio.txt C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\priv_inexistente.pem C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\out_1_4.sig
+  STDOUT            : <vazio>
+  STDERR            : 
+    ERRO: Arquivo da chave privada não encontrado: 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\priv_inexistente.pem'.
+  ExitCode / $?     : 2 ($? = False)
+  README esperado   : 2
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[R1.5] verify com documento inexistente
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" verify C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\nao_existe.txt C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\pub_ed25519.pem C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\assinatura_valida.sig
+  STDOUT            : <vazio>
+  STDERR            : 
+    ERRO: Arquivo não encontrado: 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\nao_existe.txt'.
+  ExitCode / $?     : 2 ($? = False)
+  README esperado   : 2
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[R1.6] verify com chave publica inexistente
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" verify C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\certificado_ficticio.txt C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\pub_inexistente.pem C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\assinatura_valida.sig
+  STDOUT            : <vazio>
+  STDERR            : 
+    ERRO: Arquivo da chave pública não encontrado: 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\pub_inexistente.pem'.
+  ExitCode / $?     : 2 ($? = False)
+  README esperado   : 2
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[R1.7] verify com assinatura inexistente
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" verify C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\certificado_ficticio.txt C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\pub_ed25519.pem C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\sig_inexistente.sig
+  STDOUT            : <vazio>
+  STDERR            : 
+    ERRO: Arquivo de assinatura não encontrado: 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\sig_inexistente.sig'.
+  ExitCode / $?     : 2 ($? = False)
+  README esperado   : 2
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+================================================================================
+CENARIO: 2. Diretorio no lugar de arquivo
+================================================================================
+[R2.1] hash com diretorio existente
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" hash C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\dir_teste
+  STDOUT            : <vazio>
+  STDERR            : 
+    ERRO: Arquivo 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\dir_teste' é um diretório, não um arquivo.
+  ExitCode / $?     : 2 ($? = False)
+  README esperado   : 2
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[R2.2] check com diretorio no lugar do documento
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" check C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\dir_teste a100c4f56d1d51e67578a010cd0146785bb167dbbc7546190875a9ad99166518
+  STDOUT            : <vazio>
+  STDERR            : 
+    ERRO: Arquivo 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\dir_teste' é um diretório, não um arquivo.
+  ExitCode / $?     : 2 ($? = False)
+  README esperado   : 2
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[R2.3] sign com diretorio no lugar do documento
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" sign C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\dir_teste C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\priv_ed25519.pem C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\out_2_3.sig
+  STDOUT            : <vazio>
+  STDERR            : 
+    ERRO: Arquivo 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\dir_teste' é um diretório, não um arquivo.
+  ExitCode / $?     : 2 ($? = False)
+  README esperado   : 2
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[R2.4] sign com diretorio no lugar da chave privada
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" sign C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\certificado_ficticio.txt C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\dir_teste C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\out_2_4.sig
+  STDOUT            : <vazio>
+  STDERR            : 
+    ERRO: Arquivo da chave privada 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\dir_teste' é um diretório, não um arquivo.
+  ExitCode / $?     : 2 ($? = False)
+  README esperado   : 2
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[R2.5] sign com diretorio como destino da assinatura (--force)
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" sign C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\certificado_ficticio.txt C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\priv_ed25519.pem C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\dir_teste --force
+  STDOUT            : <vazio>
+  STDERR            : 
+    ERRO: Arquivo de assinatura 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\dir_teste' é um diretório.
+  ExitCode / $?     : 2 ($? = False)
+  README esperado   : 2
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[R2.6] verify com diretorio no lugar do documento
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" verify C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\dir_teste C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\pub_ed25519.pem C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\assinatura_valida.sig
+  STDOUT            : <vazio>
+  STDERR            : 
+    ERRO: Arquivo 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\dir_teste' é um diretório, não um arquivo.
+  ExitCode / $?     : 2 ($? = False)
+  README esperado   : 2
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[R2.7] verify com diretorio no lugar da chave publica
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" verify C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\certificado_ficticio.txt C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\dir_teste C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\assinatura_valida.sig
+  STDOUT            : <vazio>
+  STDERR            : 
+    ERRO: Arquivo da chave pública 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\dir_teste' é um diretório, não um arquivo.
+  ExitCode / $?     : 2 ($? = False)
+  README esperado   : 2
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[R2.8] verify com diretorio no lugar da assinatura
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" verify C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\certificado_ficticio.txt C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\pub_ed25519.pem C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\dir_teste
+  STDOUT            : <vazio>
+  STDERR            : 
+    ERRO: Arquivo de assinatura 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\dir_teste' é um diretório, não um arquivo.
+  ExitCode / $?     : 2 ($? = False)
+  README esperado   : 2
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+================================================================================
+CENARIO: 3. Hash de referencia malformado / maiusculas
+================================================================================
+[R3.1] check com hash curto (abc123)
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" check C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\certificado_ficticio.txt abc123
+  STDOUT            : <vazio>
+  STDERR            : 
+    ERRO: Hash de referência inválido: esperado SHA-256 com 64 caracteres hexadecimais (recebido 6 caractere(s)).
+  ExitCode / $?     : 2 ($? = False)
+  README esperado   : 2
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[R3.2] check com 64 chars nao-hex (z*64)
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" check C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\certificado_ficticio.txt zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+  STDOUT            : <vazio>
+  STDERR            : 
+    ERRO: Hash de referência inválido: esperado SHA-256 com 64 caracteres hexadecimais (recebido 64 caractere(s)).
+  ExitCode / $?     : 2 ($? = False)
+  README esperado   : 2
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[R3.3] check com 64 chars hex validos em MAIUSCULAS (correspondente)
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" check C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\certificado_ficticio.txt A100C4F56D1D51E67578A010CD0146785BB167DBBC7546190875A9AD99166518
+  STDOUT            : 
+    Hash calculado:  a100c4f56d1d51e67578a010cd0146785bb167dbbc7546190875a9ad99166518
+    Hash referência: a100c4f56d1d51e67578a010cd0146785bb167dbbc7546190875a9ad99166518
+    RESULTADO: OK - o hash corresponde à referência (integridade confirmada).
+  STDERR            : <vazio>
+  ExitCode / $?     : 0 ($? = True)
+  README esperado   : 0
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[R3.4] check com 64 chars hex em MAIUSCULAS divergente
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" check C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\certificado_ficticio.txt A100C4F56D1D51E67578A010CD0146785BB167DBBC7546190875A9AD99166519
+  STDOUT            : 
+    Hash calculado:  a100c4f56d1d51e67578a010cd0146785bb167dbbc7546190875a9ad99166518
+    Hash referência: a100c4f56d1d51e67578a010cd0146785bb167dbbc7546190875a9ad99166519
+    RESULTADO: FALHA - o hash NÃO corresponde à referência (arquivo divergente).
+  STDERR            : <vazio>
+  ExitCode / $?     : 1 ($? = False)
+  README esperado   : 1
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+================================================================================
+CENARIO: 4. Assinatura 63 bytes e 0 bytes
+================================================================================
+[R4.1] verify com assinatura truncada para 63 bytes
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" verify C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\certificado_ficticio.txt C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\pub_ed25519.pem C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\assinatura_63b.sig
+  STDOUT            : <vazio>
+  STDERR            : 
+    ERRO: Arquivo de assinatura 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\assinatura_63b.sig' tem 63 bytes; uma assinatura Ed25519 deve ter exatamente 64 bytes.
+  ExitCode / $?     : 2 ($? = False)
+  README esperado   : 2
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[R4.2] verify com assinatura vazia (0 bytes)
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" verify C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\certificado_ficticio.txt C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\pub_ed25519.pem C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\assinatura_0b.sig
+  STDOUT            : <vazio>
+  STDERR            : 
+    ERRO: Arquivo de assinatura 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\assinatura_0b.sig' tem 0 bytes; uma assinatura Ed25519 deve ter exatamente 64 bytes.
+  ExitCode / $?     : 2 ($? = False)
+  README esperado   : 2
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+================================================================================
+CENARIO: 5. Chave publica e privada trocadas
+================================================================================
+[R5.1] sign recebendo chave PUBLICA no lugar da privada
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" sign C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\certificado_ficticio.txt C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\pub_ed25519.pem C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\out_5_1.sig
+  STDOUT            : <vazio>
+  STDERR            : 
+    ERRO: 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\pub_ed25519.pem' contém uma chave PÚBLICA; o comando exige a chave privada (PEM PKCS#8).
+  ExitCode / $?     : 2 ($? = False)
+  README esperado   : 2
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[R5.2] verify recebendo chave PRIVADA no lugar da publica
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" verify C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\certificado_ficticio.txt C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\priv_ed25519.pem C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\assinatura_valida.sig
+  STDOUT            : <vazio>
+  STDERR            : 
+    ERRO: 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\priv_ed25519.pem' contém uma chave PRIVADA; o comando exige a chave pública (PEM SubjectPublicKeyInfo).
+  ExitCode / $?     : 2 ($? = False)
+  README esperado   : 2
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+================================================================================
+CENARIO: 6. Chave RSA
+================================================================================
+[R6.1] sign com chave privada RSA 2048 bits
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" sign C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\certificado_ficticio.txt C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\rsa_priv.pem C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\out_6_1.sig
+  STDOUT            : <vazio>
+  STDERR            : 
+    ERRO: A chave privada 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\rsa_priv.pem' não é do tipo Ed25519.
+  ExitCode / $?     : 2 ($? = False)
+  README esperado   : 2
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[R6.2] verify com chave publica RSA 2048 bits
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" verify C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\certificado_ficticio.txt C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\rsa_pub.pem C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\assinatura_valida.sig
+  STDOUT            : <vazio>
+  STDERR            : 
+    ERRO: A chave pública 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\rsa_pub.pem' não é do tipo Ed25519.
+  ExitCode / $?     : 2 ($? = False)
+  README esperado   : 2
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+================================================================================
+CENARIO: 7. Pasta de destino inexistente
+================================================================================
+[R7.1] keygen apontando para subpasta inexistente
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" keygen C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\nao_existe\priv.pem C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\nao_existe\pub.pem
+  STDOUT            : <vazio>
+  STDERR            : 
+    ERRO: Diretório de destino inexistente para arquivo da chave privada: 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\nao_existe'.
+  ExitCode / $?     : 2 ($? = False)
+  README esperado   : 2
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[R7.2] sign apontando para subpasta inexistente
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" sign C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\certificado_ficticio.txt C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\priv_ed25519.pem C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\nao_existe\assinatura.sig
+  STDOUT            : <vazio>
+  STDERR            : 
+    ERRO: Diretório de destino inexistente para arquivo de assinatura: 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\nao_existe'.
+  ExitCode / $?     : 2 ($? = False)
+  README esperado   : 2
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+================================================================================
+CENARIO: 8. Sobrescrita de arquivo existente
+================================================================================
+[R8.0a] Preparacao: gerar par sobrescrita_priv/pub.pem
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" keygen C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\sobrescrita_priv.pem C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\sobrescrita_pub.pem
+  STDOUT            : 
+    Par de chaves Ed25519 gerado com sucesso.
+      Chave privada (PEM PKCS#8):               C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\sobrescrita_priv.pem
+      Chave pública (PEM SubjectPublicKeyInfo): C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\sobrescrita_pub.pem
+    ATENÇÃO: mantenha a chave privada em sigilo.
+  STDERR            : <vazio>
+  ExitCode / $?     : 0 ($? = True)
+  README esperado   : 0
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[R8.0b] Preparacao: gerar sobrescrita.sig
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" sign C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\certificado_ficticio.txt C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\sobrescrita_priv.pem C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\sobrescrita.sig
+  STDOUT            : 
+    Arquivo assinado com sucesso. Assinatura (64 bytes) gravada em: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\sobrescrita.sig
+  STDERR            : <vazio>
+  ExitCode / $?     : 0 ($? = True)
+  README esperado   : 0
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[R8.1] keygen sobre arquivos existentes SEM --force
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" keygen C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\sobrescrita_priv.pem C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\sobrescrita_pub.pem
+  STDOUT            : <vazio>
+  STDERR            : 
+    ERRO: Arquivo da chave privada 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\sobrescrita_priv.pem' já existe. Use --force para sobrescrever.
+  ExitCode / $?     : 2 ($? = False)
+  README esperado   : 2
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[R8.2] keygen sobre arquivos existentes COM --force
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" keygen C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\sobrescrita_priv.pem C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\sobrescrita_pub.pem --force
+  STDOUT            : 
+    Par de chaves Ed25519 gerado com sucesso.
+      Chave privada (PEM PKCS#8):               C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\sobrescrita_priv.pem
+      Chave pública (PEM SubjectPublicKeyInfo): C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\sobrescrita_pub.pem
+    ATENÇÃO: mantenha a chave privada em sigilo.
+  STDERR            : <vazio>
+  ExitCode / $?     : 0 ($? = True)
+  README esperado   : 0
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[R8.3] sign sobre assinatura existente SEM --force
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" sign C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\certificado_ficticio.txt C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\sobrescrita_priv.pem C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\sobrescrita.sig
+  STDOUT            : <vazio>
+  STDERR            : 
+    ERRO: Arquivo de assinatura 'C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\sobrescrita.sig' já existe. Use --force para sobrescrever.
+  ExitCode / $?     : 2 ($? = False)
+  README esperado   : 2
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[R8.4] sign sobre assinatura existente COM --force
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" sign C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\certificado_ficticio.txt C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\sobrescrita_priv.pem C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\sobrescrita.sig --force
+  STDOUT            : 
+    Arquivo assinado com sucesso. Assinatura (64 bytes) gravada em: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\sobrescrita.sig
+  STDERR            : <vazio>
+  ExitCode / $?     : 0 ($? = True)
+  README esperado   : 0
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+[R8.5] verify da assinatura sobrescrita com a nova chave publica
+  Comando           : & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" verify C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\certificado_ficticio.txt C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\sobrescrita_pub.pem C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\robustez\sobrescrita.sig
+  STDOUT            : 
+    RESULTADO: ASSINATURA VÁLIDA - o arquivo é íntegro e foi assinado pela chave privada correspondente.
+  STDERR            : <vazio>
+  ExitCode / $?     : 0 ($? = True)
+  README esperado   : 0
+  Comparacao README : CORRESPONDE AO DOCUMENTADO NO README
+
+================================================================================
+RESUMO GERAL
+================================================================================
+Total de comandos executados (incluindo preparacao): 38
+Correspondentes ao README                          : 38 / 38
+Divergencias encontradas                           : 0
+Conclusao: Todos os 8 cenarios complementares de robustez (fora da matriz T01-T08)
+corresponderam integralmente aos codigos de saida e comportamentos documentados em
+avaliado\README.md, com mensagens de erro claras em stderr e sem excecoes nao tratadas.

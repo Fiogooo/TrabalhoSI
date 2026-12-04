@@ -1,0 +1,41 @@
+﻿=== T02 - CALCULO DE HASH SHA-256 (FIPS 180-2 E CONFERENCIA INDEPENDENTE) ===
+Data/Hora: 2026-12-03 20:10:59 -04:00
+
+--- Parte 1: Vetor oficial FIPS 180-2 ('abc' sem quebra de linha) ---
+Arquivo: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\abc.txt
+Tamanho exato: 3 bytes | Bytes hex: 61-62-63
+Esperado (FIPS 180-2): ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+
+Comando: & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" hash "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\abc.txt"
+Saida: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+Status PowerShell ($?): True | Codigo de saida ($LASTEXITCODE): 0
+Coincide com FIPS 180-2 (exato, 64 hex minusculos): True
+
+Conferencia independente (Get-FileHash -Algorithm SHA256):
+Comando: (Get-FileHash -Algorithm SHA256 -Path "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\abc.txt").Hash.ToLower()
+Saida: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+
+Conferencia independente (OpenSSL dgst -sha256):
+Comando: & "C:\Program Files\Git\mingw64\bin\openssl.exe" dgst -sha256 "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\abc.txt"
+Saida: SHA2-256(C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\abc.txt)= ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+Status PowerShell ($?): True | Codigo de saida ($LASTEXITCODE): 0
+
+--- Parte 2: Documento original (copia de exemplos/certificado_ficticio.txt) ---
+Arquivo: C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\certificado_ficticio.txt
+Tamanho exato: 352 bytes
+
+Comando: & "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\.venv\Scripts\python.exe" "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\avaliado\src\seguranca.py" hash "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\certificado_ficticio.txt"
+Saida: a100c4f56d1d51e67578a010cd0146785bb167dbbc7546190875a9ad99166518
+Status PowerShell ($?): True | Codigo de saida ($LASTEXITCODE): 0
+
+Conferencia independente (Get-FileHash -Algorithm SHA256):
+Comando: Get-FileHash -Algorithm SHA256 -Path "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\certificado_ficticio.txt"
+Saida (raw): A100C4F56D1D51E67578A010CD0146785BB167DBBC7546190875A9AD99166518 | Lower: a100c4f56d1d51e67578a010cd0146785bb167dbbc7546190875a9ad99166518
+Coincide com ferramenta avaliada: True
+
+Conferencia independente (OpenSSL dgst -sha256):
+Comando: & "C:\Program Files\Git\mingw64\bin\openssl.exe" dgst -sha256 "C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\certificado_ficticio.txt"
+Saida: SHA2-256(C:\Users\creme\.gemini\antigravity\scratch\validacao-cruzada-si\artefatos\core\certificado_ficticio.txt)= a100c4f56d1d51e67578a010cd0146785bb167dbbc7546190875a9ad99166518
+Status PowerShell ($?): True | Codigo de saida ($LASTEXITCODE): 0
+Coincide com ferramenta avaliada: True
+
