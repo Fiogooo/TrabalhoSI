@@ -87,4 +87,4 @@ Os pontos abaixo são registros exclusivamente de ambiente e verificação compl
 
 ---
 
-**Issue de validação cruzada:** _[A inserir após abertura em https://github.com/sabrinafrazao/trabalho-seguranca/issues]_
+**Issue de validação cruzada:** https://github.com/sabrinafrazao/trabalho-seguranca/issues/1
